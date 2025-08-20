@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Liliana 🎉</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Animate.css CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe6f0, #fff6e5);
+        }
+
+        .typewriter {
+            display: inline-block;
+            border-right: 2px solid #ff66b2;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(30, end), blink .7s infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent
+            }
+        }
+
+        /* Animación del mapache */
+        .mapache-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .mapache {
+            font-size: 80px;
+            animation: wiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+
+            0%,
+            100% {
+                transform: rotate(-3deg);
+            }
+
+            50% {
+                transform: rotate(3deg);
+            }
+        }
+
+        .pastel {
+            position: absolute;
+            bottom: 10px;
+            right: -10px;
+            font-size: 60px;
+            animation: cake-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes cake-glow {
+            from {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 192, 203, 0.5));
+            }
+
+            to {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 20px rgba(255, 192, 203, 0.8));
+            }
+        }
+
+        .corazones {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .corazon {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float-hearts 4s linear infinite;
+        }
+
+        @keyframes float-hearts {
+            0% {
+                transform: translateY(100px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 16px;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="flex flex-col items-center justify-center min-h-screen text-gray-800 p-4">
+
+    <!-- Encabezado -->
+    <header class="text-center mb-6">
+        <h1 class="text-4xl sm:text-5xl font-bold animate__animated animate__bounceIn">
+            🎂 Feliz Cumpleaños mi amor Liliana 🎂
+        </h1>
+        <p class="text-lg mt-2 animate__animated animate__fadeIn animate__delay-1s">
+            Hoy celebramos tu vida, tu luz y todo lo maravilloso que eres ✨
+        </p>
+    </header>
+
+    <!-- Tarjeta central -->
+    <section class="bg-white shadow-xl rounded-2xl p-6 max-w-md w-full text-center animate__animated animate__zoomIn">
+        <h2 class="text-2xl font-semibold mb-3">Un mensaje especial 💌</h2>
+        <p class="text-base leading-relaxed">
+            Querida Liliana... mi amor y mi compañera de vida,
+            en este día tan especial quiero recordarte lo increíble que eres, no solo como
+            contadora, sino como la mujer maravillosa que llena de alegría mi vida.
+            ¡Gracias por existir y permitirme compartir este momento contigo! 💖
+        </p>
+        <p class="mt-4 font-semibold text-pink-600">Con todo mi cariño ❤️</p>
+    </section>
+
+    <!-- Botón sorpresa -->
+    <div class="mt-6">
+        <button id="btnSorpresa1"
+            class="px-6 py-3 bg-pink-500 text-white rounded-full shadow-lg hover:bg-pink-600 transition transform hover:scale-105">
+            🎁 Ver Sorpresa 1
+        </button>
+    </div>
+
+    <!-- Sorpresa 1 -->
+    <div id="sorpresa1" class="hidden mt-6 text-center">
+        <h3 class="text-2xl font-bold text-pink-600 animate__animated animate__heartBeat">
+            ¡Feliz Cumpleaños, mi amor! 🎉
+        </h3>
+        <p class="mt-2 text-lg">Que tu día esté lleno de sonrisas, amor y muchos éxitos 🌹</p>
+        <!-- Confetti animado -->
+        <canvas id="confetti" class="w-full h-64"></canvas>
+
+        <!-- Botón para segunda sorpresa -->
+        <div class="mt-6">
+            <button id="btnSorpresa2"
+                class="px-6 py-3 bg-purple-500 text-white rounded-full shadow-lg hover:bg-purple-600 transition transform hover:scale-105">
+                💝 Ver Sorpresa 2
+            </button>
+        </div>
+    </div>
+
+    <!-- Sorpresa 2 (mapache animado con pastel) -->
+    <div id="sorpresa2" class="hidden mt-10 text-center">
+        <h3 class="text-2xl font-bold text-purple-600 animate__animated animate__fadeInDown">
+            🦝 Felicidades mi amorcito Lili 🎂
+        </h3>
+
+        <!-- Mapache animado con pastel -->
+        <div class="mt-4 relative">
+            <div class="mapache-container">
+                <!-- Efectos visuales -->
+                <div class="corazones">
+                    <div class="corazon" style="left: 20%; animation-delay: 0s;">💕</div>
+                    <div class="corazon" style="left: 80%; animation-delay: 1s;">💖</div>
+                    <div class="corazon" style="left: 50%; animation-delay: 2s;">💗</div>
+                </div>
+
+                <!-- Brillos -->
+                <div class="sparkle" style="top: 20px; left: 30px; animation-delay: 0.5s;">✨</div>
+                <div class="sparkle" style="top: 40px; right: 20px; animation-delay: 1.5s;">⭐</div>
+                <div class="sparkle" style="bottom: 60px; left: 20px; animation-delay: 2.5s;">✨</div>
+
+                <!-- Mapache principal -->
+                <div class="mapache">🦝</div>
+
+                <!-- Pastel -->
+                <div class="pastel">🎂</div>
+            </div>
+        </div>
+
+        <!-- Texto con efecto máquina de escribir -->
+        <p class="mt-6 text-lg font-semibold text-gray-700">
+            <span id="typewriter" class="typewriter">Te amo mi mapachita 💖</span>
+        </p>
+
+        <!-- Mensaje adicional -->
+        <div
+            class="mt-4 bg-gradient-to-r from-pink-100 to-purple-100 p-4 rounded-lg shadow-md animate__animated animate__fadeIn animate__delay-2s">
+            <p class="text-sm text-gray-700">
+                🦝 Como los mapaches, eres curiosa, inteligente y adorable 🦝<br>
+                ¡Espero que tengas el cumpleaños más dulce del mundo!
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-16 text-sm text-gray-600">
+        Con amor, hecho para ti 💕 | 20 de agosto
+    </footer>
+
+    <!-- JS -->
+    <script>
+        const btn1 = document.getElementById("btnSorpresa1");
+        const sorpresa1 = document.getElementById("sorpresa1");
+        const btn2 = document.getElementById("btnSorpresa2");
+        const sorpresa2 = document.getElementById("sorpresa2");
+
+        // Mostrar sorpresa 1
+        btn1.addEventListener("click", () => {
+            sorpresa1.classList.remove("hidden");
+            btn1.classList.add("hidden");
+            startConfetti();
+            setTimeout(() => {
+                sorpresa1.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 100);
+        });
+
+        // Mostrar sorpresa 2
+        btn2.addEventListener("click", () => {
+            sorpresa2.classList.remove("hidden");
+            btn2.classList.add("hidden");
+            setTimeout(() => {
+                sorpresa2.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 100);
+        });
+
+        // Confetti efecto
+        function startConfetti() {
+            const canvas = document.getElementById("confetti");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth * 0.8;
+            canvas.height = 300;
+
+            let confettis = [];
+            for (let i = 0; i < 100; i++) {
+                confettis.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * 50,
+                    color: "hsl(" + Math.random() * 360 + ", 70%, 60%)",
+                    tilt: Math.floor(Math.random() * 10) - 10,
+                });
+            }
+
+            function drawConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                confettis.forEach((c) => {
+                    ctx.beginPath();
+                    ctx.fillStyle = c.color;
+                    ctx.ellipse(c.x, c.y, c.r, c.r / 2, Math.PI / 4, 0, 2 * Math.PI);
+                    ctx.fill();
+                });
+                update();
+            }
+
+            function update() {
+                confettis.forEach((c) => {
+                    c.y += Math.cos(c.d) + 2;
+                    c.x += Math.sin(c.d);
+                    if (c.y > canvas.height) {
+                        c.x = Math.random() * canvas.width;
+                        c.y = -10;
+                    }
+                });
+            }
+
+            setInterval(drawConfetti, 20);
+        }
+    </script>
+
+</body>
+
+</html>
